@@ -21,7 +21,7 @@ While it is empty, the site shows Athevia as coming soon and collects launch ema
 
 ## Launch waitlist
 
-The signup forms call the Supabase function `join_waitlist()`, defined in `supabase/migrations/20261225000000_launch_waitlist.sql`. Emails go to the `launch_waitlist` table, which visitors cannot read. View or export them in the Supabase Table Editor.
+The signup forms call the Supabase function `join_waitlist()`, defined in `supabase/migrations/20261224202026_launch_waitlist.sql`. Emails go to the `launch_waitlist` table, which visitors cannot read. View or export them in the Supabase Table Editor.
 
 The Athevia Supabase project must be running, not paused, for signups to work.
 
