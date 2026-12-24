@@ -2,121 +2,77 @@
 // https://apps.apple.com/app/id6814065390
 const APP_STORE_URL = "";
 
+// Public (publishable) values. The key can only call join_waitlist(), never read the list.
+const SUPABASE_URL = "https://njrbzobygmewfdfwcvqc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_nYbFcvkWKM7gL9JLCDLELw_dOsuuF-0";
+
+document.querySelector('#year').textContent = new Date().getFullYear();
+
 if (APP_STORE_URL) {
-  document.querySelectorAll('.js-download-link').forEach(link => {
+  document.querySelectorAll('[data-store-link]').forEach(link => {
     link.href = APP_STORE_URL;
-    link.textContent = link.dataset.liveLabel || 'Download on the App Store';
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.removeAttribute('role');
-    link.removeAttribute('aria-disabled');
+    link.textContent = link.dataset.liveLabel;
   });
-  document.querySelectorAll('.js-store-note').forEach(note => {
-    note.textContent = 'Available on the App Store.';
-    note.hidden = false;
+  document.querySelectorAll('[data-signup]').forEach(box => {
+    const link = document.createElement('a');
+    link.className = 'store-button';
+    link.href = APP_STORE_URL;
+    link.textContent = 'Download on the App Store';
+    box.replaceChildren(link);
   });
+  document.querySelectorAll('[data-store-note]').forEach(note => { note.textContent = note.dataset.liveLabel; });
+  document.querySelectorAll('[data-prelaunch]').forEach(item => { item.hidden = true; });
 }
 
-const year = document.querySelector('#year');
-if (year) year.textContent = new Date().getFullYear();
+// Week picker
+const days = [...document.querySelectorAll('.days button')];
+const panels = [...document.querySelectorAll('[data-panel]')];
+days.forEach(day => day.addEventListener('click', () => {
+  days.forEach(other => other.setAttribute('aria-pressed', String(other === day)));
+  panels.forEach(panel => { panel.hidden = panel.dataset.panel !== day.dataset.session; });
+}));
 
-const menuButton = document.querySelector('.menu-button');
-const navigation = document.querySelector('#primary-navigation');
-if (menuButton && navigation) {
-  const closeMenu = () => {
-    navigation.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'Open navigation');
-  };
-  menuButton.addEventListener('click', () => {
-    const open = navigation.classList.toggle('open');
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+// Launch waitlist
+async function joinWaitlist(email) {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/join_waitlist`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY },
+    body: JSON.stringify({ p_email: email }),
+    signal: AbortSignal.timeout(12000)
   });
-  navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && navigation.classList.contains('open')) {
-      closeMenu();
-      menuButton.focus();
-    }
-  });
+  if (response.ok) return;
+  const problem = await response.json().catch(() => ({}));
+  const error = new Error(`HTTP_${response.status}`);
+  error.invalidEmail = problem.code === '23514'; // the table's email check failed
+  throw error;
 }
 
-
-// Automatic carousel with manual selection and interaction-aware pausing.
-const carousel = document.querySelector('.app-carousel');
-if (carousel) {
-  const slides = [...carousel.querySelectorAll('.carousel-slide')];
-  const dots = [...carousel.querySelectorAll('[data-carousel-index]')];
-  const status = carousel.querySelector('[data-carousel-status]');
-  const playback = carousel.querySelector('[data-carousel-playback]');
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0, timer = null, paused = motion.matches;
-  let hovered = false, focused = false, touching = false, visible = true;
-  let touchStart = null;
-  const schedule = () => {
-    clearTimeout(timer);
-    timer = null;
-    if (paused || hovered || focused || touching || !visible || document.hidden || slides.length < 2) return;
-    timer = setTimeout(() => showSlide(current + 1, false), 5000);
-  };
-  const showSlide = (index, announce = true) => {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => { slide.hidden = i !== current; });
-    dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
-    // Automatic changes stay silent for screen readers.
-    status.textContent = announce ? slides[current].getAttribute('aria-label') : '';
-    schedule();
-  };
-  const updatePlayback = () => {
-    playback.textContent = paused ? 'Play' : 'Pause';
-    playback.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
-    schedule();
-  };
-  carousel.querySelector('.carousel-controls').hidden = false;
-  playback.addEventListener('click', () => {
-    paused = !paused;
-    if (!paused) { hovered = false; focused = false; }
-    updatePlayback();
-  });
-  dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
-  carousel.addEventListener('keydown', event => {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+const forms = [...document.querySelectorAll('[data-waitlist-form]')];
+forms.forEach(form => {
+  const button = form.querySelector('button');
+  const input = form.querySelector('input');
+  const message = form.querySelector('.signup-error');
+  button.disabled = false;
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    showSlide(event.key === 'Home' ? 0 : event.key === 'End' ? slides.length - 1 : current + (event.key === 'ArrowRight' ? 1 : -1));
-  });
-  carousel.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') { hovered = true; schedule(); }
-  });
-  carousel.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') { hovered = false; schedule(); }
-  });
-  carousel.addEventListener('focusin', () => { focused = true; schedule(); });
-  carousel.addEventListener('focusout', event => {
-    if (!carousel.contains(event.relatedTarget)) { focused = false; schedule(); }
-  });
-  carousel.addEventListener('touchstart', event => {
-    touching = true; schedule();
-    touchStart = event.touches.length === 1 && event.target.closest('.screenshot-crop')
-      ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
-  }, { passive: true });
-  carousel.addEventListener('touchend', event => {
-    if (touchStart && event.changedTouches.length) {
-      const dx = event.changedTouches[0].clientX - touchStart.x;
-      const dy = event.changedTouches[0].clientY - touchStart.y;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) showSlide(current + (dx < 0 ? 1 : -1));
+    message.textContent = '';
+    input.removeAttribute('aria-invalid');
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    try {
+      await joinWaitlist(input.value.trim());
+      forms.forEach(other => {
+        other.hidden = true;
+        other.nextElementSibling.hidden = false;
+      });
+      form.nextElementSibling.focus({ preventScroll: true });
+    } catch (error) {
+      if (error.invalidEmail) input.setAttribute('aria-invalid', 'true');
+      message.textContent = error.invalidEmail
+        ? 'That email address doesn’t look right. Please check it.'
+        : 'That didn’t go through. Please try again in a few minutes.';
+      button.disabled = false;
+      button.textContent = 'Notify me';
     }
-    touchStart = null; touching = event.touches.length > 0; schedule();
-  }, { passive: true });
-  carousel.addEventListener('touchcancel', () => { touchStart = null; touching = false; schedule(); }, { passive: true });
-  document.addEventListener('visibilitychange', schedule);
-  motion.addEventListener('change', event => {
-    if (event.matches) { paused = true; updatePlayback(); }
   });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting; schedule();
-    }, { threshold: 0 }).observe(carousel);
-  }
-  updatePlayback();
-}
+});

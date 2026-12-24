@@ -17,7 +17,13 @@ The App Store URL is configured in `docs/assets/site.js` (with an identical copy
 const APP_STORE_URL = "";
 ```
 
-While it is empty, the site shows Athevia as "Coming soon on the App Store". At launch, set it to `https://apps.apple.com/app/id6814065390` and every download CTA links there automatically. Keep both copies of the file in sync, and bump the `site.js?v=` query in both `index.html` files.
+While it is empty, the site shows Athevia as coming soon and collects launch emails. At launch, set it to `https://apps.apple.com/app/id6814065390`: both signup forms become "Download on the App Store" buttons. Keep both copies of the file in sync, and bump the `site.js?v=` query in both `index.html` files.
+
+## Launch waitlist
+
+The signup forms call the Supabase function `join_waitlist()`, defined in `supabase/migrations/20261225000000_launch_waitlist.sql`. Emails go to the `launch_waitlist` table, which visitors cannot read. View or export them in the Supabase Table Editor.
+
+The Athevia Supabase project must be running, not paused, for signups to work.
 
 ## GitHub Pages
 
@@ -47,7 +53,9 @@ A custom domain can be added later without changing the site structure. Good can
 
 ## Content and screenshots
 
-The homepage uses one autoplay carousel with five selected app screens. Slides advance every five seconds. Dots, keyboard navigation and horizontal swipes remain available, with a Play/Pause control. Autoplay pauses on hover, focus, touch, hidden tabs and when offscreen. Reduced-motion users start with autoplay paused. CSS crop viewports hide only the phone status bar, keeping the app’s bottom navigation visible without altering the original screenshot text or charts. All five screenshots retain the padded frame and show the complete bottom navigation bar.
+The homepage uses its own stylesheet, `assets/landing.css`, and the cropped screenshots in `assets/landing/`. Privacy, support and 404 use `assets/styles.css`. The Archivo font is self-hosted in `assets/fonts/`.
+
+`assets/landing/watch-run.webp` is a mockup built from the iPhone app. Replace it with a real Apple Watch capture before launch.
 
 `docs/` is the publishing source. The root homepage, assets, privacy and support pages mirror it so either Pages source serves a complete site. Keep both copies in sync when editing.
 
