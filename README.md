@@ -25,31 +25,25 @@ The signup forms call the Supabase function `join_waitlist()`, defined in `supab
 
 The Athevia Supabase project must be running, not paused, for signups to work.
 
-## GitHub Pages
+## Hosting on Cloudflare
 
-This repository publishes the live website from the `docs/` directory on the `main` branch using GitHub Pages.
+The site is served from `docs/` by a static-assets Worker named `athevia-website`, set up in `cloudflare.config.ts`.
 
-1. Repository **Settings** → **Pages**
-2. Source: **Deploy from a branch**
-3. Branch: **main**
-4. Folder: **/docs**
+```sh
+npm install
+npx cf auth login   # first time only
+npm run deploy
+```
 
-Expected site URL:
+- Home: `https://athevia.whomayank.com/`
+- Privacy: `https://athevia.whomayank.com/privacy/`
+- Support: `https://athevia.whomayank.com/support/`
 
-`https://m-scudder.github.io/athevia-website/`
+Deploys are manual: merging to `main` does not update Cloudflare.
 
-Privacy URL:
+### Old GitHub Pages address
 
-`https://m-scudder.github.io/athevia-website/privacy/`
-
-Support URL:
-
-`https://m-scudder.github.io/athevia-website/support/`
-
-## Custom domain later
-
-A custom domain can be added later without changing the site structure. Good candidates would be `athevia.app`, `athevia.fit`, or another available brand domain.
-
+GitHub Pages still publishes `docs/` from `main` at `https://m-scudder.github.io/athevia-website/`. Keep it on until the privacy and support URLs in App Store Connect, and any links inside the app, use the new address.
 
 ## Content and screenshots
 
