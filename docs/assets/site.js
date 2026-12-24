@@ -1,5 +1,6 @@
-// Set the verified public listing URL here when Athevia is available.
-const APP_STORE_URL = "https://apps.apple.com/app/id6814065390";
+// Athevia is "coming soon" while this is empty. At launch, set it to:
+// https://apps.apple.com/app/id6814065390
+const APP_STORE_URL = "";
 
 if (APP_STORE_URL) {
   document.querySelectorAll('.js-download-link').forEach(link => {
@@ -7,9 +8,12 @@ if (APP_STORE_URL) {
     link.textContent = link.dataset.liveLabel || 'Download on the App Store';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
+    link.removeAttribute('role');
+    link.removeAttribute('aria-disabled');
   });
   document.querySelectorAll('.js-store-note').forEach(note => {
     note.textContent = 'Available on the App Store.';
+    note.hidden = false;
   });
 }
 
