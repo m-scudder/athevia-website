@@ -11,13 +11,13 @@ Public marketing and support website for Athevia — adaptive training for runni
 
 ## App Store download URL
 
-The live App Store URL is intentionally configured in `docs/assets/site.js` (with an identical copy in `assets/site.js`):
+The App Store URL is configured in `docs/assets/site.js` (with an identical copy in `assets/site.js`):
 
 ```js
-const APP_STORE_URL = "https://apps.apple.com/app/id6814065390";
+const APP_STORE_URL = "";
 ```
 
-Athevia is live on the App Store. Every download CTA on the site uses this URL automatically. Keep both copies of the file in sync.
+While it is empty, the site shows Athevia as "Coming soon on the App Store". At launch, set it to `https://apps.apple.com/app/id6814065390` and every download CTA links there automatically. Keep both copies of the file in sync, and bump the `site.js?v=` query in both `index.html` files.
 
 ## GitHub Pages
 

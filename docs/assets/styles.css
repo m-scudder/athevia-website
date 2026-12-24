@@ -55,3 +55,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #41
 .cta{min-height:420px}.cta-inner{padding:65px 24px}.cta h2{font-size:clamp(38px,5vw,58px)}
 @media(max-width:900px){.hero{gap:42px;padding:50px 0}.hero h1{font-size:76px}.app-carousel{max-width:360px}.insight-copy{grid-template-columns:1fr;gap:32px}.compact-privacy{align-items:flex-start;flex-direction:column;gap:24px}}
 @media(max-width:620px){.hero h1{font-size:62px}.screenshot-frame{width:min(298px,100%);padding:14px;border-radius:26px}.hero .supporting{font-size:16px}.benefit-grid{grid-template-columns:1fr;gap:25px}.concise-section{padding:55px 0}.compact-privacy{padding:48px 0}.carousel-slide figcaption{min-height:85px;padding:0 6px}.app-carousel{max-width:320px}}
+
+.button[aria-disabled="true"],.button[aria-disabled="true"]:hover{cursor:default;transform:none}
