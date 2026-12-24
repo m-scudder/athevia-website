@@ -4,158 +4,170 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Athevia brings run, swim and cycle plans, workout analysis, effort and recovery feedback, and weekly progress together on iPhone.">
+  <meta name="description" content="Athevia is a training plan that adjusts to the week you actually had. For beginner and recreational runners, swimmers and cyclists. Coming soon to the App Store.">
   <meta property="og:title" content="Athevia — Train. Learn. Adapt.">
-  <meta property="og:description" content="Plan your week, follow structured workouts, log how they felt and review your progress across running, swimming and cycling.">
+  <meta property="og:description" content="A training plan that adjusts to the week you actually had. For beginner and recreational runners, swimmers and cyclists.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://athevia.whomayank.com/">
+  <link rel="canonical" href="https://athevia.whomayank.com/">
   <title>Athevia — Adaptive Run, Swim &amp; Cycle Training</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=20261225-comingsoon">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/landing.css?v=20261225">
 </head>
 <body>
-<header class="site-header">
+<a class="skip" href="#top">Skip to content</a>
+<header class="site-header wrap">
   <a class="brand" href="#top" aria-label="Athevia home">
-    <span class="sport-mark" aria-hidden="true"><i>🏃</i><i>🚲</i><i>🏊</i></span>
+    <svg width="34" height="32" viewBox="0 0 34 32" fill="none" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M4 28 15 5" stroke="#ff7a3d"/><path d="M20 5 30 28" stroke="#4c9dff"/><path d="M14 23h6" stroke="#4fd16b"/></svg>
     <span>Athevia</span>
   </a>
-  <nav id="primary-navigation" aria-label="Primary">
-    <a href="#loop">How it adapts</a>
-    <a href="#training">Training</a>
-    <a href="#insights">Insights</a>
-    <a href="privacy/">Privacy</a>
-    <a class="nav-cta js-download-link" data-live-label="Get Athevia" href="#download">Coming soon</a>
+  <nav aria-label="Primary">
+    <a class="nav-link" href="#week">Your week</a>
+    <a class="nav-link" href="#adapts">How it adapts</a>
+    <a class="nav-link" href="#questions">Questions</a>
+    <a class="nav-cta" href="#notify" data-store-link data-live-label="Get Athevia">Get notified</a>
   </nav>
-  <button class="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
 </header>
 
 <main id="top">
-  <section class="hero shell">
-    <div class="hero-copy reveal">
-      <p class="eyebrow">ADAPTIVE MULTISPORT TRAINING</p>
+  <section class="hero wrap">
+    <div class="hero-copy">
       <h1>Train.<br>Learn.<br>Adapt.</h1>
-      <p class="lead">Adaptive training for running, cycling and swimming — built around what you actually do.</p>
-      <p class="supporting">See your week at a glance, follow each session and tell Athevia how it felt. Your completed training helps shape the next week.</p>
-      <div class="actions">
-        <a class="button primary js-download-link" data-live-label="Download on the App Store" role="link" aria-disabled="true">Coming soon on the App Store</a>
-        <a class="button secondary" href="#loop">See the training loop</a>
+      <p class="hero-lead">A training plan that adjusts to the week you actually had. For beginner and recreational runners, swimmers and cyclists.</p>
+      <div class="signup" data-signup>
+        <form method="post" data-waitlist-form>
+          <label for="hero-email">Get an email when Athevia launches</label>
+          <div class="signup-row">
+            <input id="hero-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-describedby="hero-note">
+            <button type="submit" disabled>Notify me</button>
+          </div>
+          <p class="signup-error" role="alert"></p>
+          <p class="signup-note" id="hero-note">Used only for launch news. See the <a href="privacy/">privacy policy</a>.</p>
+        </form>
+        <p class="signup-done" role="status" tabindex="-1" hidden>You’re on the list. We’ll email you when Athevia launches.</p>
       </div>
-      <p class="store-note js-store-note" hidden></p>
-      <div class="hero-chips"><span>Run</span><span>Swim</span><span>Cycle</span><span>Apple Health</span></div>
+      <p class="hero-store" data-store-note data-live-label="Available on the App Store for iPhone and Apple Watch.">Coming soon to the App Store for iPhone and Apple Watch.</p>
     </div>
-    <section class="app-carousel" aria-label="Explore Athevia" aria-roledescription="carousel" tabindex="0">
-      <div class="carousel-slides" id="app-slides">
-        <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Your week, at a glance">
-          <div class="screenshot-frame">
-            <div class="screenshot-crop" style="--crop-top:-5.63204005%">
-              <img src="assets/screenshots/home-start.png" width="1170" height="2532" alt="Weekly completion and today’s running workout" fetchpriority="high" decoding="async" draggable="false">
-            </div>
-          </div>
-          <figcaption><b>Your week, at a glance</b><span>See your weekly progress and today’s workout in one place.</span></figcaption>
-        </figure>
-        <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Every session, clearly planned" hidden>
-          <div class="screenshot-frame">
-            <div class="screenshot-crop" style="--crop-top:-5.63204005%">
-              <img src="assets/screenshots/swim-plan.png" width="1170" height="2532" alt="Swimming workout with warm-up, main sets and rest guidance" loading="lazy" decoding="async" draggable="false">
-            </div>
-          </div>
-          <figcaption><b>Every session, clearly planned</b><span>Follow warm-ups, sets, rest periods and technique guidance.</span></figcaption>
-        </figure>
-        <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Look inside your workout" hidden>
-          <div class="screenshot-frame">
-            <div class="screenshot-crop" style="--crop-top:-5.63204005%">
-              <img src="assets/screenshots/workout-analysis.png" width="1170" height="2532" alt="Completed run with heart rate, cadence, energy and pace charts" loading="lazy" decoding="async" draggable="false">
-            </div>
-          </div>
-          <figcaption><b>Look inside your workout</b><span>Explore heart rate, cadence, energy and pace when available.</span></figcaption>
-        </figure>
-        <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 5: See your progress" hidden>
-          <div class="screenshot-frame">
-            <div class="screenshot-crop" style="--crop-top:-5.63204005%">
-              <img src="assets/screenshots/progress.png" width="1170" height="2532" alt="Four-week training totals, sport progress and a training trend chart" loading="lazy" decoding="async" draggable="false">
-            </div>
-          </div>
-          <figcaption><b>See your progress</b><span>Review training time, consistency and progress across sports.</span></figcaption>
-        </figure>
-        <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Understand your next week" hidden>
-          <div class="screenshot-frame">
-            <div class="screenshot-crop" style="--crop-top:-5.63204005%">
-              <img src="assets/screenshots/week-analysis.png" width="1170" height="2532" alt="Weekly analysis with completed sessions, effort and plan recommendations" loading="lazy" decoding="async" draggable="false">
-            </div>
-          </div>
-          <figcaption><b>Understand your next week</b><span>Review each sport and the reasoning behind your plan.</span></figcaption>
-        </figure>
-      </div>
-      <div class="carousel-controls" hidden>
-        <div class="carousel-dots" role="group" aria-label="Choose a screenshot">
-          <button type="button" class="carousel-dot" data-carousel-index="0" aria-label="Show your week, at a glance" aria-current="true"><span></span></button>
-          <button type="button" class="carousel-dot" data-carousel-index="1" aria-label="Show every session, clearly planned" aria-current="false"><span></span></button>
-          <button type="button" class="carousel-dot" data-carousel-index="2" aria-label="Show look inside your workout" aria-current="false"><span></span></button>
-          <button type="button" class="carousel-dot" data-carousel-index="3" aria-label="Show see your progress" aria-current="false"><span></span></button>
-          <button type="button" class="carousel-dot" data-carousel-index="4" aria-label="Show understand your next week" aria-current="false"><span></span></button>
-        </div>
-        <button class="carousel-playback" type="button" data-carousel-playback aria-label="Pause slideshow">Pause</button>
-      </div>
-      <p class="sr-only" data-carousel-status aria-live="polite" aria-atomic="true"></p>
-    </section>
-  </section>
-
-  <section class="loop-strip" id="loop">
-    <div class="shell loop-inner">
-      <span><b>01</b> Plan</span><i>→</i><span><b>02</b> Train</span><i>→</i><span><b>03</b> Measure</span><i>→</i><span><b>04</b> Adapt</span><i>→</i><span><b>05</b> Repeat</span>
+    <div class="hero-panel">
+      <div class="phone"><img src="assets/landing/workout-analysis.webp" width="780" height="1593" fetchpriority="high" alt="Athevia workout analysis for a completed 28 minute run, with charts for heart rate, cadence, energy and pace"></div>
     </div>
   </section>
 
-
-  <section class="shell section concise-section" id="training">
-    <div class="section-heading">
-      <p class="eyebrow">ONE PLAN. THREE SPORTS.</p>
-      <h2>Make room for training.</h2>
-      <p>A clear week of running, swimming and cycling, with the details you need to get started.</p>
+  <section id="week" class="week wrap">
+    <div class="intro">
+      <h2>Three sports, one week that fits together.</h2>
+      <p>Pick a day to see what’s planned. This is a real first week from the app.</p>
     </div>
-    <div class="benefit-grid">
-      <article><span class="benefit-number">01 / PLAN</span><h3>Know what’s next.</h3><p>Your sport mix, training days and structured sessions in one place.</p></article>
-      <article><span class="benefit-number">02 / TRAIN</span><h3>Follow each step.</h3><p>Run/walk intervals, swim sets and cycling sessions with practical guidance.</p></article>
-      <article><span class="benefit-number">03 / ADAPT</span><h3>Build on your week.</h3><p>Completed workouts and your feedback help shape the next plan.</p></article>
+    <div class="days">
+      <button type="button" data-session="run" aria-pressed="false"><span>Sunday</span><span><b>Run</b>28 min</span></button>
+      <button type="button" data-session="swim" aria-pressed="true"><span>Monday</span><span><b>Swim</b>300 m</span></button>
+      <button type="button" data-session="cycle" aria-pressed="false"><span>Tuesday</span><span><b>Cycle</b>30 min</span></button>
+      <button type="button" data-session="run" aria-pressed="false"><span>Wednesday</span><span><b>Run</b>28 min</span></button>
+      <button type="button" data-session="swim" aria-pressed="false"><span>Thursday</span><span><b>Swim</b>300 m</span></button>
+      <button type="button" data-session="cycle" aria-pressed="false"><span>Friday</span><span><b>Cycle</b>30 min</span></button>
+      <button type="button" data-session="rest" aria-pressed="false"><span>Saturday</span><span><b>Rest</b>Day off</span></button>
     </div>
-  </section>
-
-  <section class="band" id="insights">
-    <div class="shell section concise-section insight-copy">
-      <div class="section-heading">
-        <p class="eyebrow">NUMBERS, WITH CONTEXT</p>
-        <h2>See the progress.<br>Remember how it felt.</h2>
-        <p>Review your workout metrics, log effort and recovery, then see the week’s recommendation for each sport.</p>
+    <div class="sessions" aria-live="polite">
+      <div class="session" data-panel="run" hidden>
+        <div><h3>28 minute run</h3><p>Keep this comfortable. You should be able to talk.</p></div>
+        <ul><li><span>1:00 run, 2:00 walk</span><span>6 times</span></li></ul>
       </div>
-      <div class="insight-details">
-        <article><h3>Workout analysis</h3><p>Heart rate, cadence, energy and pace when supported by your workout source.</p></article>
-        <article><h3>Your feedback</h3><p>Effort, pain and recovery add the context that numbers alone can’t capture.</p></article>
-        <article><h3>Weekly perspective</h3><p>Training time, consistency and a clear explanation of what comes next.</p></article>
+      <div class="session" data-panel="swim">
+        <div><h3>300 metre swim</h3><p>Exhale fully underwater. Rest 45 sec between lengths.</p></div>
+        <ul><li><span>3 × 25 m easy</span><span>75 m</span></li><li><span>5 × 25 m breathing focus</span><span>125 m</span></li><li><span>4 × 25 m relaxed freestyle</span><span>100 m</span></li></ul>
+      </div>
+      <div class="session" data-panel="cycle" hidden>
+        <div><h3>30 minute ride</h3><p>Warm-up, main set and guidance are laid out before you start.</p></div>
+        <ul><li><span>Cycling</span><span>30 min</span></li></ul>
+      </div>
+      <div class="session" data-panel="rest" hidden>
+        <div><h3>Rest day</h3><p>Nothing planned. Recovery is part of the week too.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="shell compact-privacy">
-    <div><p class="eyebrow">ON YOUR TERMS</p><h2>Start on your iPhone.</h2><p>Keep training locally, or sign in with Apple for cloud backup and restore. Health and location access stay permission-based.</p></div>
-    <a class="button secondary" href="privacy/">Privacy Policy</a>
+  <section class="panels wrap" aria-label="Inside the app">
+    <article class="panel panel-swim">
+      <h3>Know every set before you start</h3>
+      <p>Warm-up, main sets, rest and a plain-language cue for each one.</p>
+      <div class="phone"><img src="assets/landing/swim-plan.webp" width="780" height="1593" loading="lazy" alt="A planned 300 metre swim in Athevia, with a warm-up and two main sets"></div>
+    </article>
+    <article class="panel panel-cycle">
+      <h3>See where each sport stands</h3>
+      <p>Training time, workouts and adherence over the last four weeks.</p>
+      <div class="phone"><img src="assets/landing/progress.webp" width="780" height="1593" loading="lazy" alt="The Athevia progress screen, listing current running, swimming and cycling levels"></div>
+    </article>
   </section>
 
-  <section class="cta" id="download">
-    <div class="cta-glow"></div>
-    <div class="cta-inner reveal">
-      <p class="eyebrow">ATHEVIA</p>
-      <h2>Train today.<br>Learn from it.<br>Build what comes next.</h2>
-      <p>Adaptive training for running, cycling and swimming.</p>
-      <a class="button primary large js-download-link" data-live-label="Download on the App Store" role="link" aria-disabled="true">Coming soon on the App Store</a>
-      <p class="store-note js-store-note" hidden></p>
+  <section id="adapts" class="adapts wrap">
+    <div class="intro">
+      <h2>What you do this week shapes the next one.</h2>
+      <p>Athevia looks at what you finished and how it felt, then makes a separate call for each sport.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="step-shot"><img src="assets/landing/home-complete.webp" width="780" height="1593" loading="lazy" alt="A completed run in Athevia: 42 minutes, 6.0 kilometres, 6:57 pace"></div>
+        <h3><span>1.</span> You finish a workout</h3>
+        <p>Record it in Athevia or bring it in from Apple Health.</p>
+      </li>
+      <li>
+        <div class="step-shot"><img src="assets/landing/feedback.webp" width="780" height="1593" loading="lazy" alt="The Athevia feedback form, with effort rated 3 and pain rated 0"></div>
+        <h3><span>2.</span> You say how it felt</h3>
+        <p>Rate effort, pain and recovery with a few taps.</p>
+      </li>
+      <li>
+        <div class="step-shot"><img src="assets/landing/week-analysis.webp" width="780" height="1593" loading="lazy" alt="Week 1 analysis in Athevia, recommending that running is maintained, with a Why link"></div>
+        <h3><span>3.</span> Next week is set</h3>
+        <p>You get a recommendation for each sport. Tap “Why?” to see the reason behind it.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="watch-section wrap" aria-label="Apple Watch">
+    <div class="watch-card">
+      <div class="watch-copy">
+        <h2>On your wrist when you train.</h2>
+        <p>Take the day’s session with you on Apple Watch. No Watch? Athevia works with just your iPhone.</p>
+      </div>
+      <!-- watch-run.webp is a mockup built from the iPhone app. Replace it with a real Watch capture before launch. -->
+      <div class="watch"><div class="watch-case"><img src="assets/landing/watch-run.webp" width="624" height="744" loading="lazy" alt="Mockup of Athevia on Apple Watch with today’s 28 minute run and a Start Workout button"></div></div>
+    </div>
+  </section>
+
+  <section id="questions" class="questions wrap">
+    <h2>Good to know</h2>
+    <div class="answers">
+      <div><h3>I’m a beginner. Is this for me?</h3><p>Yes. Early runs mix running with walking, and swims start with short 25 m lengths.</p></div>
+      <div><h3>Do I need an account?</h3><p>No. Train with everything kept on your iPhone, or sign in with Apple for cloud backup.</p></div>
+      <div><h3>What does it read from Apple Health?</h3><p>Only what you allow, such as workouts, distance and heart rate. The <a href="privacy/">privacy policy</a> has the full list.</p></div>
+      <div data-prelaunch><h3>When does it launch?</h3><p>Soon. Leave your email and you’ll hear when it reaches the App Store.</p></div>
+    </div>
+  </section>
+
+  <section id="notify" class="notify">
+    <div class="wrap notify-inner">
+      <h2>Be there on day one.</h2>
+      <div class="signup" data-signup>
+        <form method="post" data-waitlist-form>
+          <label for="end-email">Get an email when Athevia launches</label>
+          <div class="signup-row">
+            <input id="end-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-describedby="end-note">
+            <button type="submit" disabled>Notify me</button>
+          </div>
+          <p class="signup-error" role="alert"></p>
+          <p class="signup-note" id="end-note">Used only for launch news. See the <a href="privacy/">privacy policy</a>.</p>
+        </form>
+        <p class="signup-done" role="status" tabindex="-1" hidden>You’re on the list. We’ll email you when Athevia launches.</p>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer shell">
-  <div><a class="brand" href="#top"><span>Athevia</span></a><p>Train. Learn. Adapt.</p></div>
-  <div class="footer-links"><a href="privacy/">Privacy</a><a href="support/">Support</a></div>
-  <small>© <span id="year"></span> Athevia. All rights reserved.</small>
+<footer class="site-footer wrap">
+  <small>© <span id="year">2026</span> Athevia. All rights reserved.</small>
+  <nav aria-label="Footer"><a href="privacy/">Privacy</a><a href="support/">Support</a></nav>
 </footer>
-<script src="assets/site.js?v=20261225-comingsoon"></script>
+<script src="assets/site.js?v=20261225-landing"></script>
 </body>
 </html>

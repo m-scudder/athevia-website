@@ -17,37 +17,39 @@ The App Store URL is configured in `docs/assets/site.js` (with an identical copy
 const APP_STORE_URL = "";
 ```
 
-While it is empty, the site shows Athevia as "Coming soon on the App Store". At launch, set it to `https://apps.apple.com/app/id6814065390` and every download CTA links there automatically. Keep both copies of the file in sync, and bump the `site.js?v=` query in both `index.html` files.
+While it is empty, the site shows Athevia as coming soon and collects launch emails. At launch, set it to `https://apps.apple.com/app/id6814065390`: both signup forms become "Download on the App Store" buttons. Keep both copies of the file in sync, and bump the `site.js?v=` query in both `index.html` files.
 
-## GitHub Pages
+## Launch waitlist
 
-This repository publishes the live website from the `docs/` directory on the `main` branch using GitHub Pages.
+The signup forms call the Supabase function `join_waitlist()`, defined in `supabase/migrations/20261224202026_launch_waitlist.sql`. Emails go to the `launch_waitlist` table, which visitors cannot read. View or export them in the Supabase Table Editor.
 
-1. Repository **Settings** → **Pages**
-2. Source: **Deploy from a branch**
-3. Branch: **main**
-4. Folder: **/docs**
+The Athevia Supabase project must be running, not paused, for signups to work.
 
-Expected site URL:
+## Hosting on Cloudflare
 
-`https://m-scudder.github.io/athevia-website/`
+The site is served from `docs/` by a static-assets Worker named `athevia-website`, set up in `cloudflare.config.ts`.
 
-Privacy URL:
+```sh
+npm install
+npx cf auth login   # first time only
+npm run deploy
+```
 
-`https://m-scudder.github.io/athevia-website/privacy/`
+- Home: `https://athevia.whomayank.com/`
+- Privacy: `https://athevia.whomayank.com/privacy/`
+- Support: `https://athevia.whomayank.com/support/`
 
-Support URL:
+Deploys are manual: merging to `main` does not update Cloudflare.
 
-`https://m-scudder.github.io/athevia-website/support/`
+### Old GitHub Pages address
 
-## Custom domain later
-
-A custom domain can be added later without changing the site structure. Good candidates would be `athevia.app`, `athevia.fit`, or another available brand domain.
-
+GitHub Pages still publishes `docs/` from `main` at `https://m-scudder.github.io/athevia-website/`. Keep it on until the privacy and support URLs in App Store Connect, and any links inside the app, use the new address.
 
 ## Content and screenshots
 
-The homepage uses one autoplay carousel with five selected app screens. Slides advance every five seconds. Dots, keyboard navigation and horizontal swipes remain available, with a Play/Pause control. Autoplay pauses on hover, focus, touch, hidden tabs and when offscreen. Reduced-motion users start with autoplay paused. CSS crop viewports hide only the phone status bar, keeping the app’s bottom navigation visible without altering the original screenshot text or charts. All five screenshots retain the padded frame and show the complete bottom navigation bar.
+The homepage uses its own stylesheet, `assets/landing.css`, and the cropped screenshots in `assets/landing/`. Privacy, support and 404 use `assets/styles.css`. The Archivo font is self-hosted in `assets/fonts/`.
+
+`assets/landing/watch-run.webp` is a mockup built from the iPhone app. Replace it with a real Apple Watch capture before launch.
 
 `docs/` is the publishing source. The root homepage, assets, privacy and support pages mirror it so either Pages source serves a complete site. Keep both copies in sync when editing.
 
