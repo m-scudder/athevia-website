@@ -4,24 +4,24 @@ Public marketing and support website for Athevia — adaptive training for runni
 
 ## Pages
 
-- `/` — product marketing website
+- `/` — one-screen landing page with an interactive 3D week
 - `/privacy/` — privacy policy for App Store Connect
 - `/support/` — public support page for App Store Connect
 - `/dashboard/` — private authenticated analytics dashboard backed by Supabase
 
 ## App Store download URL
 
-The App Store URL is configured in `docs/assets/site.js` (with an identical copy in `assets/site.js`):
+Set `STORE` near the end of `index.html` (and its copy in `docs/index.html`):
 
 ```js
-const APP_STORE_URL = "";
+const STORE='',
 ```
 
-While it is empty, the site shows Athevia as coming soon and collects launch emails. At launch, set it to `https://apps.apple.com/app/id6814065390`: both signup forms become "Download on the App Store" buttons. Keep both copies of the file in sync, and bump the `site.js?v=` query in both `index.html` files.
+While it is empty, the page shows Athevia as coming soon and collects launch emails. At launch, set it to `https://apps.apple.com/app/id6814065390`: the form becomes a "Download on the App Store" button.
 
 ## Launch waitlist
 
-The signup forms call the Supabase function `join_waitlist()`, defined in `supabase/migrations/20261224202026_launch_waitlist.sql`. Emails go to the `launch_waitlist` table, which visitors cannot read. View or export them in the Supabase Table Editor.
+The signup form calls the Supabase function `join_waitlist()`, defined in `supabase/migrations/20261224202026_launch_waitlist.sql`. Emails go to the `launch_waitlist` table, which visitors cannot read. View or export them in the Supabase Table Editor.
 
 The Athevia Supabase project must be running, not paused, for signups to work.
 
@@ -39,7 +39,7 @@ npm run deploy
 - Privacy: `https://athevia.whomayank.com/privacy/`
 - Support: `https://athevia.whomayank.com/support/`
 
-Deploys are manual: merging to `main` does not update Cloudflare.
+Pushing to `main` deploys the site: Cloudflare runs `npm run deploy`. `npx cf auth login` is only needed to deploy by hand.
 
 ### Old GitHub Pages address
 
@@ -47,9 +47,9 @@ GitHub Pages still publishes `docs/` from `main` at `https://m-scudder.github.io
 
 ## Content and screenshots
 
-The homepage uses its own stylesheet, `assets/landing.css`, and the cropped screenshots in `assets/landing/`. Privacy, support and 404 use `assets/styles.css`. The Archivo font is self-hosted in `assets/fonts/`.
+The homepage is one file, `index.html`, with its styles and script inside. It also uses `assets/three.min.js` (three.js r158), `assets/machine.webp` (a still picture for browsers without 3D) and `assets/og.jpg` (link preview). Privacy, support and 404 use `assets/styles.css`. The Archivo font is self-hosted in `assets/fonts/`.
 
-`assets/landing/watch-run.webp` is a mockup built from the iPhone app. Replace it with a real Apple Watch capture before launch.
+The week on the page is a real first week from the app. A missed session holds that sport for the next week, as `WeeklyAnalyser` does in the app, and the others can move up.
 
 `docs/` is the publishing source. The root homepage, assets, privacy and support pages mirror it so either Pages source serves a complete site. Keep both copies in sync when editing.
 
